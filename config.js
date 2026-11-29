@@ -17,7 +17,7 @@ const CONFIG = {
   },
   EVENT: {
     date: "Sunday, December 6, 2026",
-    cutoffDate: "2026-11-29",
+    cutoffDate: "2026-12-07",
     venue: "Stella Maris Church Pastoral Centre",
   },
   PAYMENT: {
