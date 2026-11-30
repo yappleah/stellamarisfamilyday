@@ -42,7 +42,7 @@ function createTicketSections({ prefix = "", showPricing = false } = {}) {
         <h5 class="ticket-title">Child Tickets</h5>
         ${
           showPricing
-            ? `<div class="ticket-price">$<span id="${childPriceId}"></span> per child (6 & under)</div>`
+            ? `<div class="ticket-price">$<span id="${childPriceId}"></span> per child (5 - 12 years old)</div>`
             : ""
         }
       </div>
