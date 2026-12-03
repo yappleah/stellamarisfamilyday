@@ -364,6 +364,15 @@
           </div>
         </div>
       </header>
+      <div class="container px-3">
+        <div class="alert alert-info text-center" role="status">
+          <h3 class="alert-heading">Ticket Orders Are Closed</h3>
+          <p class="mb-0">
+            We’re no longer accepting ticket orders for this event. Thank you
+            for your interest, and we look forward to seeing you there.
+          </p>
+        </div>
+      </div>
       <div class="px-3 pb-5" id="formContent" style="display: none">
         <h2><span id="eventName"></span></h2>
         <form id="ticketForm">
@@ -748,22 +757,13 @@
           // Wait for all initialization to complete
           await initializePage();
 
-          // Check cutoff date from upcomingEvent
-          if (upcomingEvent && upcomingEvent.cutoff_date) {
-            const cutoffDate = new Date(upcomingEvent.cutoff_date);
-            const today = new Date();
-            if (today > cutoffDate) {
-              document.getElementById("ticketForm").style.display = "none";
-            }
-          }
-
-          // Hide loading screen and show content
+          // Ticket orders are closed, so keep the form hidden.
           hideLoadingScreen();
-          document.getElementById("formContent").style.display = "block";
+          document.getElementById("formContent").style.display = "none";
         } catch (error) {
           console.error("Error during initialization:", error);
           hideLoadingScreen();
-          document.getElementById("formContent").style.display = "block";
+          document.getElementById("formContent").style.display = "none";
         }
       });
 
